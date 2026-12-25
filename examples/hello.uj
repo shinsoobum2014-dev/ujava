@@ -1,2 +1,10 @@
-// UJAVA 0.1 example
-print("Hello, UJAVA!");
+class Main {
+  static void main() {
+    string greeting = "Hello, UJAVA!";
+    int answer = 6 * 7;
+    print(greeting);
+    print(answer);
+    answer = answer + 1;
+    print(answer);
+  }
+}
