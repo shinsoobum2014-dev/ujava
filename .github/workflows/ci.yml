@@ -24,7 +24,7 @@ jobs:
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          install: mingw-w64-ucrt-x86_64-gcc
+          install: mingw-w64-ucrt-x86_64-gcc make
       - name: Build and test
         shell: bash
         run: |
@@ -35,7 +35,9 @@ jobs:
           gcc -std=c11 -O2 -Wall -Wextra -Wpedantic runtime/ujvm.c -o "ujava-vm$EXE"
           gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -c database/ujdb.c -o build/ujdb.o
           gcc -std=c11 -O2 -Wall -Wextra -Wpedantic tests/test_ujdb.c build/ujdb.o -o "ujdb-test$EXE"
+          gcc -std=c11 -O2 -Wall -Wextra -Wpedantic tools/ujava.c build/ujdb.o -o "ujava$EXE"
           "./ujdb-test$EXE"
+          "./ujava$EXE" --version
           "./ujava-compiler$EXE" examples/hello.uj hello.ujc
           "./ujava-vm$EXE" hello.ujc
       - name: Package
@@ -44,7 +46,7 @@ jobs:
           EXE=""
           if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
           mkdir -p dist
-          cp "ujava-compiler$EXE" "ujava-vm$EXE" README.md docs/LANGUAGE_SPEC.md docs/BYTECODE.md docs/UJDB_SPEC.md docs/UJWEB_SPEC.md dist/
+          cp "ujava-compiler$EXE" "ujava-vm$EXE" "ujava$EXE" README.md docs/LANGUAGE_SPEC.md docs/BYTECODE.md docs/UJDB_SPEC.md docs/UJWEB_SPEC.md dist/
           tar -czf ujava-${{ matrix.suffix }}.tar.gz -C dist .
       - uses: actions/upload-artifact@v4
         with:
