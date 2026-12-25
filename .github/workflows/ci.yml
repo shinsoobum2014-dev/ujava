@@ -28,15 +28,19 @@ jobs:
       - name: Build and test
         shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
         run: |
-          gcc -std=c11 -O2 -Wall -Wextra -Wpedantic compiler/ujavac.c -o ujava-compiler
-          gcc -std=c11 -O2 -Wall -Wextra -Wpedantic runtime/ujvm.c -o ujava-vm
-          ./ujava-compiler examples/hello.uj hello.ujc
-          ./ujava-vm hello.ujc
+          EXE=""
+          if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
+          gcc -std=c11 -O2 -Wall -Wextra -Wpedantic compiler/ujavac.c -o "ujava-compiler$EXE"
+          gcc -std=c11 -O2 -Wall -Wextra -Wpedantic runtime/ujvm.c -o "ujava-vm$EXE"
+          "./ujava-compiler$EXE" examples/hello.uj hello.ujc
+          "./ujava-vm$EXE" hello.ujc
       - name: Package
         shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
         run: |
+          EXE=""
+          if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
           mkdir -p dist
-          cp ujava-compiler ujava-vm README.md docs/LANGUAGE_SPEC.md docs/BYTECODE.md dist/
+          cp "ujava-compiler$EXE" "ujava-vm$EXE" README.md docs/LANGUAGE_SPEC.md docs/BYTECODE.md dist/
           tar -czf ujava-${{ matrix.suffix }}.tar.gz -C dist .
       - uses: actions/upload-artifact@v4
         with:
