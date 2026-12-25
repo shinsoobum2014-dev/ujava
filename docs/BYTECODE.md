@@ -1,13 +1,15 @@
-# UJAVA bytecode format (version 1)
+# UJBC 1 Bytecode
 
-All values are bytes. Multi-byte numeric values are not used yet.
+UJBC is a line-oriented text bytecode format emitted by UJAVAC and consumed by UJVM. Each file begins with `UJBC 1`.
 
-| Value | Meaning |
+| Instruction | Effect |
 |---|---|
-| `UJC\x01` | Four-byte file header and format version |
-| `0x01` | PRINT: read bytes through the next NUL byte and print them |
-| `0xFF` | HALT: stop execution |
+| `PUSH_NUM n` | Push a numeric value |
+| `PUSH_STR hex` | Decode hexadecimal UTF-8 bytes and push a string |
+| `LOAD name` | Push a variable value |
+| `STORE name` | Pop and store a variable |
+| `ADD`, `SUB`, `MUL`, `DIV` | Pop two numbers, calculate, and push result |
+| `PRINT` | Pop and print a value |
+| `HALT` | Stop execution |
 
-A program consists of the header, zero or more PRINT instructions, and one HALT instruction.
-
-This format is an experimental implementation detail and may change.
+The operand stack is bounded, and the VM reports malformed instructions, undefined variables, stack errors and division by zero. UJBC 1 is an early development format and may change before a stable release.
