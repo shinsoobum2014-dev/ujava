@@ -1,16 +1,17 @@
 CC ?= gcc
 CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Wpedantic
 BUILD := build
+EXE ?=
 
-all: $(BUILD)/ujavac $(BUILD)/ujvm $(BUILD)/libujdb.a
+all: $(BUILD)/ujavac$(EXE) $(BUILD)/ujvm$(EXE) $(BUILD)/ujava$(EXE) $(BUILD)/libujdb.a
 
 $(BUILD):
 	mkdir -p $(BUILD)
 
-$(BUILD)/ujavac: compiler/ujavac.c | $(BUILD)
+$(BUILD)/ujavac$(EXE): compiler/ujavac.c | $(BUILD)
 	$(CC) $(CFLAGS) $< -o $@
 
-$(BUILD)/ujvm: runtime/ujvm.c | $(BUILD)
+$(BUILD)/ujvm$(EXE): runtime/ujvm.c | $(BUILD)
 	$(CC) $(CFLAGS) $< -o $@
 
 $(BUILD)/ujdb.o: database/ujdb.c database/ujdb.h | $(BUILD)
@@ -19,23 +20,29 @@ $(BUILD)/ujdb.o: database/ujdb.c database/ujdb.h | $(BUILD)
 $(BUILD)/libujdb.a: $(BUILD)/ujdb.o
 	ar rcs $@ $<
 
-$(BUILD)/test_ujdb: tests/test_ujdb.c $(BUILD)/ujdb.o
+$(BUILD)/ujava$(EXE): tools/ujava.c $(BUILD)/ujdb.o
+	$(CC) $(CFLAGS) tools/ujava.c $(BUILD)/ujdb.o -o $@
+
+$(BUILD)/test_ujdb$(EXE): tests/test_ujdb.c $(BUILD)/ujdb.o
 	$(CC) $(CFLAGS) tests/test_ujdb.c $(BUILD)/ujdb.o -o $@
 
-$(BUILD)/ujdb_demo: examples/ujdb_demo.c $(BUILD)/ujdb.o
+$(BUILD)/ujdb_demo$(EXE): examples/ujdb_demo.c $(BUILD)/ujdb.o
 	$(CC) $(CFLAGS) examples/ujdb_demo.c $(BUILD)/ujdb.o -o $@
 
-test: $(BUILD)/test_ujdb
-	$(BUILD)/test_ujdb
+test: $(BUILD)/test_ujdb$(EXE)
+	$(BUILD)/test_ujdb$(EXE)
 
-run-ujdb-demo: $(BUILD)/ujdb_demo
-	$(BUILD)/ujdb_demo
+test-cli: $(BUILD)/ujava$(EXE)
+	$(BUILD)/ujava$(EXE) --version
+
+run-ujdb-demo: $(BUILD)/ujdb_demo$(EXE)
+	$(BUILD)/ujdb_demo$(EXE)
 
 run-example: all
-	$(BUILD)/ujavac examples/hello.uj $(BUILD)/hello.ujc
-	$(BUILD)/ujvm $(BUILD)/hello.ujc
+	$(BUILD)/ujavac$(EXE) examples/hello.uj $(BUILD)/hello.ujc
+	$(BUILD)/ujvm$(EXE) $(BUILD)/hello.ujc
 
 clean:
 	rm -rf $(BUILD)
 
-.PHONY: all test run-ujdb-demo run-example clean
+.PHONY: all test test-cli run-ujdb-demo run-example clean
