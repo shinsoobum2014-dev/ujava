@@ -1,19 +1,19 @@
 # UJAVA
 
-**UJAVA 0.2 MVP** — an original, educational programming-language implementation written in C.
+**UJAVA 0.2 MVP** — an original educational programming-language implementation written in C.
 
-UJAVA has its own source syntax, compiler (**UJAVAC**), textual bytecode format (**UJBC**) and virtual machine (**UJVM**). It does not use Java, javac, the JVM, or another language runtime.
+UJAVA has its own source syntax, compiler (**UJAVAC**), bytecode format (**UJBC**) and virtual machine (**UJVM**). It does not use Java, javac or the JVM.
 
-## Features in 0.2
+## Implemented features
 
 - Compile `.uj` source files into `.ujc` bytecode.
 - Execute bytecode with the standalone UJVM.
 - `int`, `double`, `string`, and `bool` declarations.
-- Numeric literals, string literals, variables, parentheses and `+ - * /`.
-- `print(expression);`, variable assignment, and line comments beginning with `//`.
-- Class-shaped entry-point wrapper is accepted: `class Main { static void main() { ... } }`.
+- Numeric and string literals, variables, parentheses, and `+ - * /`.
+- `print(expression);`, assignment, and `//` line comments.
+- Optional `class Main { static void main() { ... } }` wrapper.
 
-This is an MVP, not a finished general-purpose language. Control flow, functions, arrays, objects, imports, a garbage collector and a stable ABI are not implemented yet. The current implementation evaluates expressions as numbers or strings; declared types are currently syntactic labels rather than strict static type checks.
+This is an MVP, not a finished general-purpose language. Conditionals, loops, user-defined functions, arrays, objects, imports, strict static typing, and a full standard library are not implemented yet. Declared types are currently syntactic labels; the VM stores numeric or string values dynamically.
 
 ## Build from source
 
@@ -24,20 +24,18 @@ make
 make run-example
 ```
 
-Windows users can use MSYS2 UCRT64 with GCC and Make, then run the same commands in the UCRT64 terminal.
+Windows: install MSYS2 UCRT64 with GCC and Make, then run the commands in its UCRT64 terminal.
 
-## Run your own program
+## Compile and run
 
 ```sh
 build/ujavac examples/hello.uj build/hello.ujc
 build/ujvm build/hello.ujc
 ```
 
-On Windows, executables are named `ujavac.exe` and `ujvm.exe`.
+## Download binaries
 
-## Download compiled binaries
-
-Open the [Releases page](https://github.com/shinsoobum2014-dev/ujava/releases). Pushing a version tag such as `v0.2.0` triggers GitHub Actions to build Windows, Linux and macOS packages and publish them as release assets.
+See [GitHub Releases](https://github.com/shinsoobum2014-dev/ujava/releases). Pushing a version tag (for example `v0.2.0`) or manually running the release workflow builds Windows, Linux and macOS packages and attaches them to a GitHub Release.
 
 ## Documentation
 
@@ -47,4 +45,4 @@ Open the [Releases page](https://github.com/shinsoobum2014-dev/ujava/releases). 
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
