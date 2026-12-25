@@ -1,23 +1,25 @@
-CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -O2
-BIN = build
-
-all: $(BIN)/ujavac $(BIN)/ujvm
-
-$(BIN):
-	mkdir -p $(BIN)
-
-$(BIN)/ujavac: compiler/ujavac.c | $(BIN)
+CC ?= gcc
+CFLAGS ?= -std=c11 -O2 -Wall -Wextra -Wpedantic
+BUILD := build
+ifeq ($(OS),Windows_NT)
+  EXE := .exe
+  MKDIR := if not exist $(BUILD) mkdir $(BUILD)
+  RM := rmdir /s /q $(BUILD)
+else
+  EXE :=
+  MKDIR := mkdir -p $(BUILD)
+  RM := rm -rf $(BUILD)
+endif
+all: $(BUILD)/ujavac$(EXE) $(BUILD)/ujvm$(EXE)
+$(BUILD):
+	$(MKDIR)
+$(BUILD)/ujavac$(EXE): compiler/ujavac.c | $(BUILD)
 	$(CC) $(CFLAGS) $< -o $@
-
-$(BIN)/ujvm: runtime/ujvm.c | $(BIN)
+$(BUILD)/ujvm$(EXE): runtime/ujvm.c | $(BUILD)
 	$(CC) $(CFLAGS) $< -o $@
-
 run-example: all
-	$(BIN)/ujavac examples/hello.uj $(BIN)/hello.ujc
-	$(BIN)/ujvm $(BIN)/hello.ujc
-
+	$(BUILD)/ujavac$(EXE) examples/hello.uj $(BUILD)/hello.ujc
+	$(BUILD)/ujvm$(EXE) $(BUILD)/hello.ujc
 clean:
-	rm -rf $(BIN)
-
+	$(RM)
 .PHONY: all run-example clean
