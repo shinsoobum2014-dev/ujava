@@ -1,37 +1,42 @@
-# UJAVA language specification — 0.1 draft
+# UJAVA 0.2 MVP Language Specification
 
-## Overview
+## File and entry point
 
-UJAVA is an experimental language implemented in C. It does not depend on Java, the JVM, or javac.
-
-## File format
-
-- Source files: `.uj`
-- Compiled bytecode: `.ujc`
-
-## Supported syntax
-
-The first prototype supports one statement:
+Source files use `.uj`. The optional Java-like wrapper is accepted for familiarity, but it is only syntax; no Java toolchain is used.
 
 ```uj
-print("Hello, UJAVA!");
+class Main {
+  static void main() {
+    int count = 40 + 2;
+    string title = "UJAVA";
+    bool enabled = true;
+    print(title);
+    print(count);
+    print(enabled);
+  }
+}
 ```
 
-Blank lines and lines beginning with `//` are ignored.
+## Supported statements
 
-## Current limitations
+- Variable declaration: `int|double|string|bool name = expression;`
+- Assignment: `name = expression;`
+- Output: `print(expression);`
+- Nested braces are accepted as statement grouping.
+- Empty statement: `;`
+- Line comment: `// comment`
 
-- One statement per line.
-- Only double-quoted strings.
-- No escape sequences yet.
-- No variables, expressions, classes, functions, or control flow yet.
-- The compiler currently performs basic syntax checks only.
+## Expressions
 
-## Planned evolution
+- Numeric literals: integers and decimal numbers.
+- String literals: double quoted; `\\n`, `\\t`, and escaped characters are recognized.
+- Boolean literals: `true` and `false` (represented as numeric 1 and 0).
+- Variable references.
+- Parentheses.
+- Operators: unary `-`, multiplication/division, addition/subtraction, with standard precedence.
 
-1. Lexer and token definitions.
-2. Parser and syntax tree.
-3. Variables and primitive types.
-4. Expressions and control flow.
-5. Functions and classes.
-6. Standard library and improved diagnostics.
+Arithmetic is numeric only. String concatenation and strict type checking are not supported in this MVP. Division by zero is a runtime error.
+
+## Not implemented yet
+
+Conditionals, loops, user-defined functions, classes/objects, arrays, exceptions, modules, static type checking, and a standard library beyond `print`.
