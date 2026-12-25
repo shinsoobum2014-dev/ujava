@@ -1,0 +1,44 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            suffix: linux-x64
+          - os: windows-latest
+            suffix: windows-x64
+          - os: macos-latest
+            suffix: macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install GCC on Windows
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc
+      - name: Build and test
+        shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
+        run: |
+          gcc -std=c11 -O2 -Wall -Wextra -Wpedantic compiler/ujavac.c -o ujava-compiler
+          gcc -std=c11 -O2 -Wall -Wextra -Wpedantic runtime/ujvm.c -o ujava-vm
+          ./ujava-compiler examples/hello.uj hello.ujc
+          ./ujava-vm hello.ujc
+      - name: Package
+        shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
+        run: |
+          mkdir -p dist
+          cp ujava-compiler ujava-vm README.md docs/LANGUAGE_SPEC.md docs/BYTECODE.md dist/
+          tar -czf ujava-${{ matrix.suffix }}.tar.gz -C dist .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ujava-${{ matrix.suffix }}
+          path: ujava-${{ matrix.suffix }}.tar.gz
