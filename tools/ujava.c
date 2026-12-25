@@ -3,6 +3,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <direct.h>
+#else
+#include <sys/stat.h>
+#endif
 
 static void usage(void) {
     puts("UJAVA command-line tools (experimental)");
@@ -37,7 +42,7 @@ static int web_create(const char *name) {
     const char *uj = "// UJAVA web backend entry point (UJWEB runtime is planned, not available yet).\n"
         "class Main {\n    static void main() {\n        print(\"UJWEB runtime is not implemented yet.\");\n    }\n}\n";
 
-    if (!name || !*name || strchr(name, '/') || strchr(name, '\\\\')) {
+    if (!name || !*name || strchr(name, '/') || strchr(name, 92)) {
         fprintf(stderr, "Invalid project name.\n");
         return 1;
     }
@@ -53,10 +58,6 @@ static int web_create(const char *name) {
     }
     {
         char file[640];
-        snprintf(file, sizeof file, "%s/index.html", name);
-#ifdef _WIN32
-        if (_mkdir(path) == 0) { /* directory already exists; ignore */ }
-#endif
         /* Create public asset folder. */
         snprintf(file, sizeof file, "%s/public", name);
 #ifdef _WIN32
