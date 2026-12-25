@@ -28,6 +28,7 @@ static void unary(void){if(accept(T_MINUS)){fprintf(out,"PUSH_NUM 0\n");unary();
 static void term(void){unary();while(t.k==T_STAR||t.k==T_SLASH){Kind op=t.k;next();unary();fputs(op==T_STAR?"MUL\n":"DIV\n",out);}}
 static void expr(void){term();while(t.k==T_PLUS||t.k==T_MINUS){Kind op=t.k;next();term();fputs(op==T_PLUS?"ADD\n":"SUB\n",out);}}
 static int istype(void){return t.k==T_ID&&(!strcmp(t.s,"int")||!strcmp(t.s,"double")||!strcmp(t.s,"string")||!strcmp(t.s,"bool"));}
+static void statement(void);
 static void block(void){while(t.k!=T_RB&&t.k!=T_EOF)statement();need(T_RB,"expected '}'");}
 static void statement(void){
  if(accept(T_SEMI))return;
