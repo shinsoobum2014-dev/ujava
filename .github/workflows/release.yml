@@ -33,7 +33,7 @@ jobs:
           msystem: UCRT64
           install: mingw-w64-ucrt-x86_64-gcc
       - name: Build, test and package
-        shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
+        shell: bash
         run: |
           EXE=""
           if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
