@@ -1,8 +1,8 @@
 # UJAVA 0.2 MVP Language Specification
 
-## File and entry point
+## Program structure
 
-Source files use `.uj`. The optional Java-like wrapper is accepted for familiarity, but it is only syntax; no Java toolchain is used.
+Source files use `.uj`. A class-shaped entry point is optional syntax for familiarity; it is not Java and does not use Java tooling.
 
 ```uj
 class Main {
@@ -17,26 +17,25 @@ class Main {
 }
 ```
 
-## Supported statements
+## Statements
 
-- Variable declaration: `int|double|string|bool name = expression;`
+- Declaration: `int|double|string|bool name = expression;`
 - Assignment: `name = expression;`
 - Output: `print(expression);`
-- Nested braces are accepted as statement grouping.
+- Braces group statements.
 - Empty statement: `;`
-- Line comment: `// comment`
+- Line comments begin with `//`.
 
 ## Expressions
 
-- Numeric literals: integers and decimal numbers.
-- String literals: double quoted; `\\n`, `\\t`, and escaped characters are recognized.
-- Boolean literals: `true` and `false` (represented as numeric 1 and 0).
-- Variable references.
-- Parentheses.
-- Operators: unary `-`, multiplication/division, addition/subtraction, with standard precedence.
+- Integer and decimal numeric literals.
+- Double-quoted strings; `\\n`, `\\t` and escaped characters are recognized.
+- Boolean literals `true` and `false` (represented as numeric 1 and 0).
+- Variable references and parentheses.
+- Unary minus, multiplication/division, addition/subtraction with normal precedence.
 
-Arithmetic is numeric only. String concatenation and strict type checking are not supported in this MVP. Division by zero is a runtime error.
+Arithmetic is numeric only. String concatenation and strict type checking are not supported. Division by zero is a runtime error.
 
-## Not implemented yet
+## Not implemented in 0.2
 
-Conditionals, loops, user-defined functions, classes/objects, arrays, exceptions, modules, static type checking, and a standard library beyond `print`.
+Conditionals, loops, functions, object-oriented classes, arrays, exceptions, modules, static type checking, and a standard library beyond `print`.
