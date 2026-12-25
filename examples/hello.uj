@@ -2,8 +2,10 @@ class Main {
   static void main() {
     string greeting = "Hello, UJAVA!";
     int answer = 6 * 7;
+    bool enabled = true;
     print(greeting);
     print(answer);
+    print(enabled);
     answer = answer + 1;
     print(answer);
   }
