@@ -2,3 +2,4 @@ build/
 *.ujc
 *.exe
 *.o
+.DS_Store
