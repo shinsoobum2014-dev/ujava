@@ -26,7 +26,7 @@ jobs:
           msystem: UCRT64
           install: mingw-w64-ucrt-x86_64-gcc
       - name: Build and test
-        shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
+        shell: bash
         run: |
           EXE=""
           if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
@@ -35,7 +35,7 @@ jobs:
           "./ujava-compiler$EXE" examples/hello.uj hello.ujc
           "./ujava-vm$EXE" hello.ujc
       - name: Package
-        shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
+        shell: bash
         run: |
           EXE=""
           if [ "${{ runner.os }}" = "Windows" ]; then EXE=".exe"; fi
